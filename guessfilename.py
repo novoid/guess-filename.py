@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 from __future__ import annotations
 
-PROG_VERSION = u"Time-stamp: <2026-12-28 11:38:46 vk>"
+PROG_VERSION = u"Time-stamp: <2026-12-28 11:47:20 vk>"
 
 
 # TODO:
@@ -1903,7 +1903,8 @@ def main() -> None:
         import guessfilenameconfig
     except ImportError:
         logging.warning("Could not find \"guessfilenameconfig.py\" in directory \"" + CONFIGDIR +
-                        "\".\nPlease take a look at \"guessfilenameconfig-TEMPLATE.py\", " +
+                        "\".\nPlease take a look at \"guessfilenameconfig-TEMPLATE.py\" " +
+                        "(https://github.com/novoid/guess-filename.py/blob/master/guessfilenameconfig-TEMPLATE.py), " +
                         "copy it, and configure accordingly.\nAs long as there is no file " +
                         "found, you can not use containing private settings")
         guessfilenameconfig = False
