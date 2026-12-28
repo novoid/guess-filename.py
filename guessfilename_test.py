@@ -807,6 +807,24 @@ class TestGuessFilename(unittest.TestCase):
 
     def test_derive_new_filename_from_old_filename(self):
 
+        # BMF-Steuerbuch: the year is taken from right after "Steuerbuch", not from the download time-stamp
+        self.assertEqual(self.guess_filename.derive_new_filename_from_old_filename("Steuerbuch2022-de-v10-Barrierefrei.2023-04-13-08-47-41.pdf"),
+                          "2022 BMF-Steuerbuch -- taxes.pdf")
+        self.assertEqual(self.guess_filename.derive_new_filename_from_old_filename("Steuerbuch2023.2023-04-13-08-47-41.pdf"),
+                          "2023 BMF-Steuerbuch -- taxes.pdf")
+        self.assertEqual(self.guess_filename.derive_new_filename_from_old_filename("240314_Steuerbuch2024_DE_BF.2024-03-22-10-45-10.pdf"),
+                          "2024 BMF-Steuerbuch -- taxes.pdf")
+        self.assertEqual(self.guess_filename.derive_new_filename_from_old_filename("250506_Steuerbuch2025_DE_BF.2025-05-07-15-40-48.pdf"),
+                          "2025 BMF-Steuerbuch -- taxes.pdf")
+        self.assertEqual(self.guess_filename.derive_new_filename_from_old_filename("261218_Steuerbuch2026_DE_BF.22bfca0d060315d12a550e87bcde3339.pdf"),
+                          "2026 BMF-Steuerbuch -- taxes.pdf")
+        self.assertEqual(self.guess_filename.derive_new_filename_from_old_filename("261217_Steuerbuch2027_DE_BF.39bc366e9c71e5bc2f19db60a3949a79.pdf"),
+                          "2027 BMF-Steuerbuch -- taxes.pdf")
+        self.assertEqual(self.guess_filename.derive_new_filename_from_old_filename("Steuerbuch2023.2023-04-13-08-47-41.PDF"),
+                          "2023 BMF-Steuerbuch -- taxes.pdf")
+        self.assertIsNone(self.guess_filename.STEUERBUCH_REGEX.match("steuerbuch2023.pdf"))
+        self.assertIsNone(self.guess_filename.STEUERBUCH_REGEX.match("Steuerbuch2023.txt"))
+
         self.assertEqual(self.guess_filename.derive_new_filename_from_old_filename("2016-03-05 a1 12,34 €.pdf"),
                           "2016-03-05 A1 Festnetz-Internet 12,34€ -- scan bill.pdf")
         self.assertEqual(self.guess_filename.derive_new_filename_from_old_filename("2016-03-05 A1 12.34 EUR -- finance.pdf"),

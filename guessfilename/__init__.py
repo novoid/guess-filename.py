@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 from __future__ import annotations
 
-PROG_VERSION = u"Time-stamp: <2026-03-06 18:48:15 vk>"
+PROG_VERSION = u"Time-stamp: <2026-12-28 11:38:46 vk>"
 
 
 # TODO:
@@ -286,6 +286,9 @@ class GuessFilename(object):
                                                                    r'(.+_(' + TIMESTAMP2_REGEX + r').+P_(' + TIMESTAMP3_REGEX + r').+P_)' +  # OPTIONAL: time-stamps of chunks: "_2__WEB03HD_09000305P_09001400P"
                                                                    r'(?P<qualityindicator>Q4A|Q8C).mp4', re.UNICODE)  # "Q4A.mp4" for lowquality or "Q8C.mp4" for highquality
 
+    # 240314_Steuerbuch2024_DE_BF.2024-03-22-10-45-10.pdf -> 2024 BMF-Steuerbuch -- taxes.pdf
+    STEUERBUCH_REGEX = re.compile(r'.*Steuerbuch(?P<year>20\d{2}).*\.(?i:pdf)$', re.UNICODE)
+
     # C112345678901EUR20150930001.pdf -> 2015-09-30 Bank Austria Kontoauszug 2015-001 12345678901.pdf
     BANKAUSTRIA_BANK_STATEMENT_REGEX = re.compile(r'^C1(?P<number>\d{11})EUR' + DATESTAMP_REGEX + r'(?P<issue>\d{3}).pdf$', re.UNICODE)
 
@@ -349,6 +352,11 @@ class GuessFilename(object):
 
         logging.debug("derive_new_filename_from_old_filename called")
         datetimestr, basefilename, tags, extension = self.split_filename_entities(oldfilename)
+
+        # 240314_Steuerbuch2024_DE_BF.2024-03-22-10-45-10.pdf -> 2024 BMF-Steuerbuch -- taxes.pdf
+        regex_match = re.match(self.STEUERBUCH_REGEX, oldfilename)
+        if regex_match:
+            return regex_match.group('year') + ' BMF-Steuerbuch -- taxes.pdf'
 
         # C110014365208EUR20150930001.pdf -> 2015-09-30 Bank Austria Kontoauszug 2015-001 10014365208.pdf
         regex_match = re.match(self.BANKAUSTRIA_BANK_STATEMENT_REGEX, oldfilename)
